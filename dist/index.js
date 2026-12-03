@@ -44924,17 +44924,25 @@ function getTestsuites(report) {
 function getTestcases(testsuite) {
     return toArray(testsuite.testcase);
 }
+function getFirstFailureDetail(nodes) {
+    const detailNodes = toArray(nodes);
+    if (detailNodes.length === 0) {
+        return undefined;
+    }
+    return (detailNodes.find(node => Boolean(node._attributes?.message || getTextContent(node))) ?? detailNodes[0]);
+}
 function getFailureDetails(testcase, ignoreFlakyTests) {
-    if (testcase.failure) {
-        return testcase.failure;
+    const failure = getFirstFailureDetail(testcase.failure);
+    if (failure) {
+        return failure;
     }
-    if (testcase.flakyFailure && !ignoreFlakyTests) {
-        return testcase.flakyFailure;
+    if (!ignoreFlakyTests) {
+        const flakyFailure = getFirstFailureDetail(testcase.flakyFailure);
+        if (flakyFailure) {
+            return flakyFailure;
+        }
     }
-    if (testcase.error) {
-        return testcase.error;
-    }
-    return undefined;
+    return getFirstFailureDetail(testcase.error);
 }
 function getTextContent(node) {
     return toArray(node._cdata ?? node._text)

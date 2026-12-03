@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="action.surefire.report.MultipleFailuresTest" tests="3" failures="2" errors="1" skipped="0">
+  <testcase name="retriesFlakyCheckout" classname="action.surefire.report.MultipleFailuresTest" time="0.312">
+    <flakyFailure message="First rerun failed" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: First rerun failed
+	at action.surefire.report.MultipleFailuresTest.retriesFlakyCheckout(MultipleFailuresTest.java:18)
+]]></flakyFailure>
+    <flakyFailure message="Second rerun failed" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: Second rerun failed
+	at action.surefire.report.MultipleFailuresTest.retriesFlakyCheckout(MultipleFailuresTest.java:24)
+]]></flakyFailure>
+  </testcase>
+  <testcase name="collectsSoftAssertions" classname="action.surefire.report.MultipleFailuresTest" time="0.104">
+    <failure message="First assertion failed" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: First assertion failed
+	at action.surefire.report.MultipleFailuresTest.collectsSoftAssertions(MultipleFailuresTest.java:42)
+]]></failure>
+    <failure message="Second assertion failed" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: Second assertion failed
+	at action.surefire.report.MultipleFailuresTest.collectsSoftAssertions(MultipleFailuresTest.java:46)
+]]></failure>
+  </testcase>
+  <testcase name="recordsMultipleErrors" classname="action.surefire.report.MultipleFailuresTest" time="0.089">
+    <error type="java.lang.IllegalStateException"/>
+    <error message="Secondary error detail" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: Secondary error detail
+	at action.surefire.report.MultipleFailuresTest.recordsMultipleErrors(MultipleFailuresTest.java:63)
+]]></error>
+  </testcase>
+</testsuite>

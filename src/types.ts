@@ -43,9 +43,9 @@ export interface ReportTestCase {
         classname: string;
     };
     skipped?: unknown;
-    failure?: ReportTextNode;
-    flakyFailure?: ReportTextNode;
-    error?: ReportTextNode;
+    failure?: MaybeArray<ReportTextNode>;
+    flakyFailure?: MaybeArray<ReportTextNode>;
+    error?: MaybeArray<ReportTextNode>;
 }
 
 export interface ReportTestSuite {
