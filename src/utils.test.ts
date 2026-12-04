@@ -415,4 +415,69 @@ describe('parseFile', () => {
             }
         ]);
     });
+
+    it('should preserve details when a testcase has multiple failure, flakyFailure, or error elements', async () => {
+        const { count, skipped, annotations } = await parseFile(
+            'test-fixtures/reports/multiple-failures.xml'
+        );
+
+        expect(count).toBe(3);
+        expect(skipped).toBe(0);
+        expect(annotations).toStrictEqual([
+            {
+                path: 'action/surefire/report/MultipleFailuresTest',
+                start_line: 18,
+                end_line: 18,
+                start_column: 0,
+                end_column: 0,
+                annotation_level: 'failure',
+                title: 'MultipleFailuresTest.retriesFlakyCheckout',
+                message: 'First rerun failed',
+                raw_details:
+                    'java.lang.AssertionError: First rerun failed\n' +
+                    '\tat action.surefire.report.MultipleFailuresTest.retriesFlakyCheckout(MultipleFailuresTest.java:18)'
+            },
+            {
+                path: 'action/surefire/report/MultipleFailuresTest',
+                start_line: 42,
+                end_line: 42,
+                start_column: 0,
+                end_column: 0,
+                annotation_level: 'failure',
+                title: 'MultipleFailuresTest.collectsSoftAssertions',
+                message: 'First assertion failed',
+                raw_details:
+                    'java.lang.AssertionError: First assertion failed\n' +
+                    '\tat action.surefire.report.MultipleFailuresTest.collectsSoftAssertions(MultipleFailuresTest.java:42)'
+            },
+            {
+                path: 'action/surefire/report/MultipleFailuresTest',
+                start_line: 63,
+                end_line: 63,
+                start_column: 0,
+                end_column: 0,
+                annotation_level: 'failure',
+                title: 'MultipleFailuresTest.recordsMultipleErrors',
+                message: 'Secondary error detail',
+                raw_details:
+                    'java.lang.IllegalStateException: Secondary error detail\n' +
+                    '\tat action.surefire.report.MultipleFailuresTest.recordsMultipleErrors(MultipleFailuresTest.java:63)'
+            }
+        ]);
+    });
+
+    it('should ignore multiple flakyFailure elements when ignoreFlakyTests is true', async () => {
+        const { count, skipped, annotations } = await parseFile(
+            'test-fixtures/reports/multiple-failures.xml',
+            false,
+            true
+        );
+
+        expect(count).toBe(3);
+        expect(skipped).toBe(0);
+        expect(annotations.map(annotation => annotation.title)).toStrictEqual([
+            'MultipleFailuresTest.collectsSoftAssertions',
+            'MultipleFailuresTest.recordsMultipleErrors'
+        ]);
+    });
 });
